@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "config_version": 1,
+  "issued_at": "2026-12-13T00:00:00Z",
+  "expires_at": "2027-12-13T00:00:00Z",
+  "application": {
+    "application_id": "ir.atra.security",
+    "latest_version_code": 1,
+    "minimum_supported_version_code": 1,
+    "recommended_update": false,
+    "force_update": false,
+    "update_url": null,
+    "release_notes_fa": "نسخه پایه تنظیمات مدیریتی آترا. این فایل پس از اعتبارسنجی امضای دیجیتال قابل اعمال است.",
+    "release_notes_en": "Initial ATRA owner-control configuration. This file must be signature-verified before it can be applied."
+  },
+  "maintenance": {
+    "enabled": false,
+    "message_fa": "",
+    "message_en": "",
+    "affected_optional_modules": []
+  },
+  "features": {
+    "incoming_shield": true,
+    "local_file_scanning": true,
+    "safe_install": true,
+    "notification_analysis": true,
+    "selected_folder_monitor": true,
+    "app_intelligence": false,
+    "new_app_install_monitor": false,
+    "app_update_monitor": false,
+    "port_inspector": false,
+    "network_guard": false,
+    "textguard_ml": false,
+    "tracker_intelligence": false,
+    "dns_blocklist": false,
+    "advanced_reports": false,
+    "experimental_features": false
+  },
+  "remote_data_policy": {
+    "user_opt_in_required": true,
+    "automatic_refresh_enabled_by_default": false,
+    "refresh_interval_hours": 24,
+    "maximum_control_file_bytes": 262144,
+    "maximum_reference_index_bytes": 1048576
+  },
+  "protected_core_features": [
+    "local_file_scanning",
+    "share_to_atra_intake",
+    "quarantine_integrity_validation",
+    "baseline_local_message_rules",
+    "safe_install_safety_checks"
+  ],
+  "announcements": []
+}

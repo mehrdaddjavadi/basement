@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atra.invalid/schemas/app-control.schema.json",
+  "title": "ATRA App Control Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "config_version",
+    "issued_at",
+    "expires_at",
+    "application",
+    "maintenance",
+    "features",
+    "remote_data_policy",
+    "protected_core_features",
+    "announcements"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "config_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "application_id",
+        "latest_version_code",
+        "minimum_supported_version_code",
+        "recommended_update",
+        "force_update",
+        "update_url",
+        "release_notes_fa",
+        "release_notes_en"
+      ],
+      "properties": {
+        "application_id": {
+          "const": "ir.atra.security"
+        },
+        "latest_version_code": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_supported_version_code": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recommended_update": {
+          "type": "boolean"
+        },
+        "force_update": {
+          "type": "boolean"
+        },
+        "update_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "release_notes_fa": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "release_notes_en": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "message_fa",
+        "message_en",
+        "affected_optional_modules"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "message_fa": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "message_en": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "affected_optional_modules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "remote_data_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_opt_in_required",
+        "automatic_refresh_enabled_by_default",
+        "refresh_interval_hours",
+        "maximum_control_file_bytes",
+        "maximum_reference_index_bytes"
+      ],
+      "properties": {
+        "user_opt_in_required": {
+          "type": "boolean"
+        },
+        "automatic_refresh_enabled_by_default": {
+          "type": "boolean"
+        },
+        "refresh_interval_hours": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 168
+        },
+        "maximum_control_file_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 1048576
+        },
+        "maximum_reference_index_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 4194304
+        }
+      }
+    },
+    "protected_core_features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}
