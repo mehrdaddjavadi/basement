@@ -34,7 +34,11 @@
     "tracker_intelligence": false,
     "dns_blocklist": false,
     "advanced_reports": false,
-    "experimental_features": false
+    "experimental_features": false,
+    "universal_scan": true,
+    "quick_scan": true,
+    "full_device_scan": true,
+    "custom_scan": true
   },
   "remote_data_policy": {
     "user_opt_in_required": true,
