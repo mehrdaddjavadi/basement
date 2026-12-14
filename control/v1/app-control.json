@@ -25,7 +25,7 @@
     "safe_install": true,
     "notification_analysis": true,
     "selected_folder_monitor": true,
-    "app_intelligence": false,
+    "app_intelligence": true,
     "new_app_install_monitor": false,
     "app_update_monitor": false,
     "port_inspector": false,
