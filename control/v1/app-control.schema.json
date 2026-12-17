@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atra.invalid/schemas/app-control.schema.json",
+  "$id": "https://raw.githubusercontent.com/mehrdaddjavadi/basement/master/control/v1/app-control.schema.json",
   "title": "ATRA App Control Configuration",
   "type": "object",
   "additionalProperties": false,
@@ -68,7 +68,8 @@
             "string",
             "null"
           ],
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^https://(www\\.)?(cafebazaar\\.ir|atra\\.ir)(/.*)?$"
         },
         "release_notes_fa": {
           "type": "string",
@@ -159,8 +160,51 @@
     },
     "announcements": {
       "type": "array",
+      "maxItems": 20,
       "items": {
-        "type": "object"
+        "type": "object",
+        "required": [
+          "id",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ]
+          },
+          "title_fa": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "body_fa": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "title_en": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "body_en": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "active_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
       }
     }
   }
