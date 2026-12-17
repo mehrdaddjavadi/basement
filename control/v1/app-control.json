@@ -43,10 +43,10 @@
     "port_inspector": true,
     "network_guard": true,
     "dns_blocklist": true,
-    "tracker_intelligence": false,
-    "textguard_ml": false,
-    "advanced_reports": false,
-    "experimental_features": false
+    "tracker_intelligence": true,
+    "textguard_ml": true,
+    "advanced_reports": true,
+    "experimental_features": true
   },
   "remote_data_policy": {
     "user_opt_in_required": true,
