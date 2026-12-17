@@ -1,34 +1,78 @@
-# AA Basement — Owner Control Repository
+# ATRA Basement — Owner-Controlled Configuration Repository
 
-This repository contains public, static owner-controlled configuration for AA.
-It is not an API server and must never contain secrets, private keys, credentials,
-user data, device identifiers, private messages, or telemetry.
+Basement is the official static owner-control repository for
+ATRA Antivirus (`ir.atra.security`).
 
-## First publication
+It distributes signed configuration files. It is not an API server
+and does not execute remote commands.
 
-The repository root must contain this layout:
+## Repository Information
 
-```text
-README.md
-control/
-  v1/
-    app-control.json
-    app-control.schema.json
-    app-control.json.asc   # create only after provisioning the real signing key
-```
+- Repository: https://github.com/mehrdaddjavadi/basement
+- Default branch: master
+- Application ID: ir.atra.security
+- Configuration schema: v1
+- Current configuration revision: 2
 
-The initial `app-control.json` uses the currently observed AA `versionCode` 1.
-Before changing application release information, verify the actual release build.
+## Official Files
 
-## Trust requirement
+| File | Purpose |
+|---|---|
+| control/v1/app-control.json | Owner configuration |
+| control/v1/app-control.json.asc | Detached OpenPGP signature |
+| control/v1/app-control.schema.json | JSON Schema |
 
-AA must fetch the JSON bytes for connectivity diagnostics, but it must NOT apply
-an unsigned configuration. Create `app-control.json.asc` with the dedicated AA
-Remote Control OpenPGP signing key after the public key has been provisioned into
-an AA release. Never upload the private key.
+## Raw URLs
 
-## Exact raw file URL
+Configuration:
+https://raw.githubusercontent.com/mehrdaddjavadi/basement/master/control/v1/app-control.json
 
-https://raw.githubusercontent.com/mehrdaddjavadi/basement/main/control/v1/app-control.json
+Detached signature:
+https://raw.githubusercontent.com/mehrdaddjavadi/basement/master/control/v1/app-control.json.asc
 
-The `raw.githubusercontent.com` host serves individual files, not directory listings.
+Schema:
+https://raw.githubusercontent.com/mehrdaddjavadi/basement/master/control/v1/app-control.schema.json
+
+## Cryptographic Trust
+
+ATRA verifies the exact downloaded configuration bytes
+using its pinned Control OpenPGP public key.
+
+Expected fingerprint:
+
+899A42EBC1F4C4454BB99E6B24F9ACFD0921BD0F
+
+The private key must remain exclusively in the owner's
+local GPG keyring or protected offline key storage.
+
+Never publish private keys, passwords, credentials,
+user information, device identifiers, purchase data,
+or telemetry in this repository.
+
+## Configuration Policy
+
+- Configuration revisions must increase monotonically.
+- Only supported and compiled ATRA features may be authorized.
+- Protected offline core functionality cannot be disabled remotely.
+- User preferences and Android permissions remain independent.
+- Premium features require separately verified Cafe Bazaar entitlement.
+- Unimplemented roadmap features must remain disabled.
+- Unsigned or invalid configurations must never be activated.
+
+## Remote Data Policy
+
+ATRA uses anonymous HTTPS GET requests to retrieve static files.
+
+Automatic background refresh is governed by the signed
+remote_data_policy and local user consent.
+
+The default policy requires explicit user opt-in.
+
+## Security
+
+Basement does not distribute executable plugins,
+remote shell commands, scripts, APK installations,
+or arbitrary code.
+
+All configuration updates must be validated and signed
+with the dedicated Control key before publication.
